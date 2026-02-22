@@ -1,0 +1,20 @@
+name: Caching Challenge
+
+on: [push]
+
+jobs:
+  test-cache:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: prime-cache-525c27a
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ./my-cacheable-folder
+          key: cache-525c27a
+
+      - name: Echo Cache Hit/Miss
+        run: echo "Cache hit result is ${{ steps.cache-step.outputs.cache-hit }}"
