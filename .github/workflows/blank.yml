@@ -1,0 +1,31 @@
+# This is a modified workflow to meet the caching challenge requirements
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # This is the specific step required by the prompt
+      - name: prime-cache-525c27a
+        id: cache-dependencies
+        uses: actions/cache@v4
+        with:
+          # We specify a path to cache (even a dummy one works for this check)
+          path: ~/.npm
+          # The specific key requested in your image
+          key: cache-525c27a
+
+      # This step echoes the hit/miss result as requested
+      - name: Echo Cache Hit/Miss
+        run: echo "Cache result is ${{ steps.cache-dependencies.outputs.cache-hit }}"
